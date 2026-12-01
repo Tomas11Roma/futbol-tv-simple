@@ -1,0 +1,36 @@
+[
+  {
+    "id": "tnt-sports",
+    "nombre": "TNT Sports",
+    "logo": "https://cdn.aptoide.com/imgs/4/2/f/42f9af941ee13c06b9a90420f2accc64_icon.png",
+    "fuentes": [
+      {
+        "etiqueta": "Angulismo",
+        "tipo": "web",
+        "url": "https://angulismotv.pages.dev/transmision/?c=TNT+Sports&o=0"
+      },
+      {
+        "etiqueta": "IPTV Directo",
+        "tipo": "video",
+        "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/934.m3u8"
+      }
+    ]
+  },
+  {
+    "id": "espn-premium",
+    "nombre": "ESPN Premium",
+    "logo": "https://www.clarochile.cl/portal/cl/recursos_contenido/1760536981975-espnpremium.png",
+    "fuentes": [
+      {
+        "etiqueta": "Angulismo",
+        "tipo": "web",
+        "url": "https://angulismotv.pages.dev/transmision/?c=ESPN+Premium&o=0"
+      },
+      {
+        "etiqueta": "IPTV Directo",
+        "tipo": "video",
+        "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/405.m3u8"
+      }
+    ]
+  }
+]
