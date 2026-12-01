@@ -6,7 +6,7 @@
 
 const CONFIG = {
   // Reemplazá por tu URL raw de GitHub si querés editar canales sin tocar la app
-  urlCanalesRemota: '',
+  urlCanalesRemota: 'https://raw.githubusercontent.com/Tomas11Roma/futbol-tv-simple/refs/heads/main/canales.json',
   tiempoOcultarBarraMs: 4500,
   tiempoEsperaVideoMs: 8000
 };
