@@ -5,7 +5,6 @@
  */
 
 const CONFIG = {
-  // Reemplazá por tu URL raw de GitHub si querés editar canales sin tocar la app
   urlCanalesRemota: 'https://raw.githubusercontent.com/Tomas11Roma/futbol-tv-simple/refs/heads/main/canales.json',
   tiempoOcultarBarraMs: 4500,
   tiempoEsperaVideoMs: 8000
@@ -52,6 +51,7 @@ const dom = {
   vistaInicio: document.getElementById('vista-inicio'),
   vistaReproductor: document.getElementById('vista-reproductor'),
   grillaCanales: document.getElementById('grilla-canales'),
+  btnAtrasFijo: document.getElementById('btn-atras-fijo'),
   marcoWeb: document.getElementById('marco-web'),
   reproductorVideo: document.getElementById('reproductor-video'),
   estadoCarga: document.getElementById('estado-carga'),
@@ -86,7 +86,7 @@ async function cargarCanales() {
         }
       }
     } catch {
-      // Si no hay conexión o falla el fetch remoto, usa la lista local
+      // Si falla la descarga remota, cae a canales.json local o embebido
     }
   }
 
@@ -99,7 +99,7 @@ async function cargarCanales() {
       }
     }
   } catch {
-    // Fallback embebido si se abre sin servidor HTTP
+    // Fallback embebido
   }
 
   return CANALES_LOCALES;
@@ -223,12 +223,14 @@ function reproducirFuente(indiceFuente) {
 
   mostrarEstado(`Cargando ${fuente.etiqueta}...`);
   mostrarBarraTemporalmente();
-  dom.btnCambiarFuente.focus();
+  dom.btnAtrasFijo.focus();
 
   if (fuente.tipo === 'video') {
     dom.reproductorVideo.classList.add('visible');
     dom.reproductorVideo.src = fuente.url;
-    dom.reproductorVideo.play().catch(() => {});
+    dom.reproductorVideo.play().catch(() => {
+      mostrarEstado('No se puede reproducir este stream en este navegador');
+    });
 
     dom.reproductorVideo.onplaying = () => {
       clearTimeout(estado.temporizadorVideo);
@@ -236,19 +238,13 @@ function reproducirFuente(indiceFuente) {
     };
 
     dom.reproductorVideo.onerror = () => {
-      if (totalFuentes > 1) cambiarFuente();
+      clearTimeout(estado.temporizadorVideo);
+      mostrarEstado('Stream IPTV no disponible en este reproductor');
     };
-
-    estado.temporizadorVideo = setTimeout(() => {
-      if (dom.reproductorVideo.readyState < 3 && totalFuentes > 1) {
-        cambiarFuente();
-      }
-    }, CONFIG.tiempoEsperaVideoMs);
   } else {
     dom.marcoWeb.classList.add('visible');
     dom.marcoWeb.src = fuente.url;
 
-    // En iframes externos no siempre se dispara un evento fiable cuando el reproductor interno arranca
     dom.marcoWeb.onload = () => {
       setTimeout(ocultarEstado, 800);
     };
@@ -290,6 +286,7 @@ function manejarTeclado(evento) {
   }
 }
 
+dom.btnAtrasFijo.addEventListener('click', volverAInicio);
 dom.btnCambiarFuente.addEventListener('click', cambiarFuente);
 dom.btnVolver.addEventListener('click', volverAInicio);
 document.addEventListener('keydown', manejarTeclado);
