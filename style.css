@@ -40,7 +40,6 @@ body {
   display: flex;
 }
 
-/* Pantalla principal */
 #vista-inicio {
   flex-direction: column;
   justify-content: center;
@@ -127,7 +126,6 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Reproductor */
 #vista-reproductor {
   background-color: #000000;
 }
@@ -147,7 +145,6 @@ body {
   display: block;
 }
 
-/* Botón fijo superior izquierdo para salir siempre de webs embebidas como Angulismo */
 .boton-atras-fijo {
   position: fixed;
   top: 18px;
