@@ -1,41 +1,50 @@
+/**
+ * Reproductor HLS para Smart TV / Google TV.
+ * Lee los canales desde canales.json remoto o local y alterna entre streams .m3u8.
+ */
+
 const CONFIG = {
   urlCanalesRemota: 'https://raw.githubusercontent.com/Tomas11Roma/futbol-tv-simple/refs/heads/main/canales.json',
-  tiempoOcultarBarraMs: 4500,
-  tiempoEsperaVideoMs: 8000
+  tiempoOcultarBarraMs: 4500
 };
 
 const CANALES_LOCALES = [
   {
     id: 'tnt-sports',
     nombre: 'TNT Sports',
-    logo: 'https://cdn.aptoide.com/imgs/4/2/f/42f9af941ee13c06b9a90420f2accc64_icon.png',
+    logo: 'https://brandlogos.net/wp-content/uploads/2022/04/tnt_sports-logo-brandlogos.net_.png',
     fuentes: [
       {
-        etiqueta: 'IPTV Directo',
-        tipo: 'video',
+        etiqueta: 'IPTV Principal',
+        tipo: 'hls',
         url: 'https://nautatv.kozow.com/magma/stream/934.m3u8'
       },
       {
-        etiqueta: 'Angulismo',
-        tipo: 'web',
-        url: 'https://angulismotv.pages.dev/transmision/?c=TNT+Sports&o=0'
+        etiqueta: 'Respaldo HLS',
+        tipo: 'hls',
+        url: 'https://a2lja3m.fubo18.com/tntsports/mono.m3u8?token=e6115350302054534d43865092e69c1e7594e706-71-1796888655-1796870655'
       }
     ]
   },
   {
     id: 'espn-premium',
     nombre: 'ESPN Premium',
-    logo: 'https://www.clarochile.cl/portal/cl/recursos_contenido/1760536981975-espnpremium.png',
+    logo: 'https://www.netlatin.com.ar/ESPN_Premium_logo.webp',
     fuentes: [
       {
-        etiqueta: 'IPTV Directo',
-        tipo: 'video',
+        etiqueta: 'IPTV Principal',
+        tipo: 'hls',
         url: 'https://nautatv.kozow.com/magma/stream/405.m3u8'
       },
       {
-        etiqueta: 'Angulismo',
-        tipo: 'web',
-        url: 'https://angulismotv.pages.dev/transmision/?c=ESPN+Premium&o=0'
+        etiqueta: 'HLS Pegaso',
+        tipo: 'hls',
+        url: 'https://nuvia.jns.lol/stremio/play/5694a95b-d42e-4e83-858f-0e6584469273/index.m3u8?ticket=4YvU1rbzQAjQxTGiXreog34TcB9I8K0SkyQlDasIEEblDXCNpayeuGhlBEmCBDV8uiwqGypsrQeApsr7zV2yVFPzymDSxUzxbW7-91bQ0MQUXg5Drv0uAFcMSLG50s8-TXZuLAw2ehiHaXkYtJqhBuB13L5ZGEWbK3QXPZxSfUdNCfCdUHu5VThYg0dmtFC40aGngp98v1v82KmPraOuS90XXB7-hpCqRiqpfl5JF2cWKLaiCtEdvHuKhw_eT7ZfpotlcxbZihD7IJnJKiSFWVNZhxMcMuGEHO3k7RtWNycEpD84C4n9i74y4HDP4HfRn8AWSeH-PG0koa9QxdGhsvRmAZb0XF12trD5IR9BQM0FPegNBDLmzMRCFjdX5FGLMkXg-a1rJW_MpAPgzyEGoFWqbZw'
+      },
+      {
+        etiqueta: 'HLS Hydra',
+        tipo: 'hls',
+        url: 'https://nuvia.jns.lol/stremio/play/eb916a25-8895-4c9f-b594-e594f68f9278/index.m3u8?ticket=1PvqbPU_0mmrujLtHhpMABtRpb4XrKktyDRMqACnH7CFq61PoHK_y0pvXN0abUPYi-C3YCiLDaPwClx8Oj5HilYE67dxosUe3oUFxvttw0BrrjPcMCHLM1V-fAE4Hzi8LbmP1m_Itsvnvy-DLMqEauRlAgGLCPIh1KRJx_BADGHsVQqTasex-nIDKGoRnSl145RX98zFhi2u--A-b3sGDBRT9rteg9hwLYKyDpm1v0G9HV5xk6f55xwDtigjNAdvlTmT0tBg87Pzv-2czz_QTQqe-m-RB-mS-iGqz4FjmW3sTZgwbKBEZR-HDAXp7YvXbqpNO6Ybtc_liyWnVGxNmMK5xJPUbv4s4PAIUaov1942IldJFZ_-XU0jsvuvvpfpB0nGZGNVywL43JRV-MYnal9HiHw'
       }
     ]
   }
@@ -46,7 +55,6 @@ const dom = {
   vistaReproductor: document.getElementById('vista-reproductor'),
   grillaCanales: document.getElementById('grilla-canales'),
   btnAtrasFijo: document.getElementById('btn-atras-fijo'),
-  marcoWeb: document.getElementById('marco-web'),
   reproductorVideo: document.getElementById('reproductor-video'),
   estadoCarga: document.getElementById('estado-carga'),
   textoEstado: document.getElementById('texto-estado'),
@@ -62,7 +70,6 @@ const estado = {
   canalActivo: null,
   indiceFuenteActiva: 0,
   temporizadorBarra: null,
-  temporizadorVideo: null,
   hls: null
 };
 
@@ -80,7 +87,7 @@ async function cargarCanales() {
         }
       }
     } catch {
-      // Cae a canales.json local o respaldo embebido
+      // Cae a canales.json local o embebido
     }
   }
 
@@ -93,7 +100,7 @@ async function cargarCanales() {
       }
     }
   } catch {
-    // Respaldo embebido
+    // Fallback embebido
   }
 
   return CANALES_LOCALES;
@@ -162,20 +169,17 @@ function mostrarBarraTemporalmente() {
 }
 
 function limpiarReproduccion() {
-  clearTimeout(estado.temporizadorVideo);
-
   if (estado.hls) {
     estado.hls.destroy();
     estado.hls = null;
   }
 
   dom.reproductorVideo.pause();
+  dom.reproductorVideo.onplaying = null;
+  dom.reproductorVideo.onerror = null;
   dom.reproductorVideo.removeAttribute('src');
   dom.reproductorVideo.load();
   dom.reproductorVideo.classList.remove('visible');
-
-  dom.marcoWeb.src = 'about:blank';
-  dom.marcoWeb.classList.remove('visible');
 }
 
 function abrirCanal(indiceCanal) {
@@ -210,44 +214,51 @@ function cambiarFuente() {
   reproducirFuente(siguiente);
 }
 
-function cargarStreamVideo(url) {
+function cargarHls(url) {
   const video = dom.reproductorVideo;
   video.classList.add('visible');
 
   video.onplaying = () => {
-    clearTimeout(estado.temporizadorVideo);
     ocultarEstado();
   };
 
   video.onerror = () => {
-    clearTimeout(estado.temporizadorVideo);
-    mostrarEstado('Stream IPTV no disponible en este reproductor');
+    mostrarEstado('No se pudo reproducir este stream HLS');
   };
 
-  if (window.Hls && window.Hls.isSupported() && url.includes('.m3u8')) {
-    const hls = new window.Hls({
-      enableWorker: true,
-      lowLatencyMode: true
-    });
-    estado.hls = hls;
-    hls.loadSource(url);
-    hls.attachMedia(video);
-    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-      video.play().catch(() => {
-        mostrarEstado('Tocá reproducir o verificá el stream');
-      });
-    });
-    hls.on(window.Hls.Events.ERROR, (_event, data) => {
-      if (data && data.fatal) {
-        mostrarEstado('Error al cargar el stream HLS');
-      }
-    });
-  } else {
+  if (video.canPlayType('application/vnd.apple.mpegurl')) {
     video.src = url;
     video.play().catch(() => {
-      mostrarEstado('No se puede reproducir este stream en este navegador');
+      mostrarEstado('Tocá reproducir o probá otra señal');
     });
+    return;
   }
+
+  if (window.Hls && window.Hls.isSupported()) {
+    const hls = new window.Hls({
+      enableWorker: true,
+      lowLatencyMode: false
+    });
+    estado.hls = hls;
+
+    hls.loadSource(url);
+    hls.attachMedia(video);
+
+    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {
+        mostrarEstado('Tocá reproducir o probá otra señal');
+      });
+    });
+
+    hls.on(window.Hls.Events.ERROR, (_event, data) => {
+      if (data.fatal) {
+        mostrarEstado(`Error HLS (${data.details || 'red'}) — probá otra señal`);
+      }
+    });
+    return;
+  }
+
+  mostrarEstado('Este navegador no soporta reproducción HLS');
 }
 
 function reproducirFuente(indiceFuente) {
@@ -264,17 +275,7 @@ function reproducirFuente(indiceFuente) {
   mostrarBarraTemporalmente();
   dom.btnAtrasFijo.focus();
 
-  if (fuente.tipo === 'video') {
-    cargarStreamVideo(fuente.url);
-  } else {
-    dom.marcoWeb.classList.add('visible');
-    dom.marcoWeb.src = fuente.url;
-
-    dom.marcoWeb.onload = () => {
-      setTimeout(ocultarEstado, 800);
-    };
-    setTimeout(ocultarEstado, 3000);
-  }
+  cargarHls(fuente.url);
 }
 
 function manejarTeclado(evento) {
