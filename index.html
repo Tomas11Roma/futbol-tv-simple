@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yono Pago</title>
+  <title>Yono Pago — Canales en Vivo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -21,18 +21,9 @@
   </main>
 
   <section id="vista-reproductor" class="vista" aria-label="Reproductor">
-    <button id="btn-atras-fijo" type="button" class="boton-atras-fijo" aria-label="Volver">
+    <button id="btn-atras-fijo" type="button" class="boton-atras-fijo" aria-label="Volver a canales">
       ← Atrás
     </button>
-
-    <iframe
-      id="marco-web"
-      class="capa-media"
-      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-      allowfullscreen
-      referrerpolicy="no-referrer-when-downgrade"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
-    ></iframe>
 
     <video
       id="reproductor-video"
@@ -44,7 +35,7 @@
 
     <div id="estado-carga" class="estado-carga oculto" role="status" aria-live="polite">
       <div class="anillo" aria-hidden="true"></div>
-      <span id="texto-estado">Cargando transmisión...</span>
+      <span id="texto-estado">Cargando señal...</span>
     </div>
 
     <div id="barra-control" class="barra-control">
