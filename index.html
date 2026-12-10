@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transmisiones Deportivas</title>
+  <title>Yono Pago</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 </head>
 <body>
   <main id="vista-inicio" class="vista activa" aria-label="Selector de canales">
     <header class="encabezado">
-      <span class="marca">CANALES EN VIVO</span>
+      <span class="marca">YONO PAGO</span>
       <p class="instruccion">Flechas para elegir · OK para ver</p>
     </header>
 
@@ -20,7 +21,7 @@
   </main>
 
   <section id="vista-reproductor" class="vista" aria-label="Reproductor">
-    <button id="btn-atras-fijo" type="button" class="boton-atras-fijo" aria-label="Volver al inicio">
+    <button id="btn-atras-fijo" type="button" class="boton-atras-fijo" aria-label="Volver">
       ← Atrás
     </button>
 
@@ -55,9 +56,6 @@
       <div class="acciones-control">
         <button id="btn-cambiar-fuente" type="button" class="boton-accion primario">
           Cambiar señal (▲ / ▼)
-        </button>
-        <button id="btn-volver" type="button" class="boton-accion">
-          Volver a canales
         </button>
       </div>
     </div>
