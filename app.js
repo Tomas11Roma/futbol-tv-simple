@@ -1,9 +1,3 @@
-/**
- * Reproductor minimalista para Smart TV / Google TV.
- * Lee los canales desde canales.json (remoto o local) y permite alternar
- * entre fuentes web (ej. Angulismo) y streams directos sin recargar la página.
- */
-
 const CONFIG = {
   urlCanalesRemota: 'https://raw.githubusercontent.com/Tomas11Roma/futbol-tv-simple/refs/heads/main/canales.json',
   tiempoOcultarBarraMs: 4500,
@@ -17,14 +11,14 @@ const CANALES_LOCALES = [
     logo: 'https://cdn.aptoide.com/imgs/4/2/f/42f9af941ee13c06b9a90420f2accc64_icon.png',
     fuentes: [
       {
+        etiqueta: 'IPTV Directo',
+        tipo: 'video',
+        url: 'https://nautatv.kozow.com/magma/stream/934.m3u8'
+      },
+      {
         etiqueta: 'Angulismo',
         tipo: 'web',
         url: 'https://angulismotv.pages.dev/transmision/?c=TNT+Sports&o=0'
-      },
-      {
-        etiqueta: 'IPTV Directo',
-        tipo: 'video',
-        url: 'http://m3u.tvcluboficial.com/free/ReachBot/Kip/934.m3u8'
       }
     ]
   },
@@ -34,14 +28,14 @@ const CANALES_LOCALES = [
     logo: 'https://www.clarochile.cl/portal/cl/recursos_contenido/1760536981975-espnpremium.png',
     fuentes: [
       {
+        etiqueta: 'IPTV Directo',
+        tipo: 'video',
+        url: 'https://nautatv.kozow.com/magma/stream/405.m3u8'
+      },
+      {
         etiqueta: 'Angulismo',
         tipo: 'web',
         url: 'https://angulismotv.pages.dev/transmision/?c=ESPN+Premium&o=0'
-      },
-      {
-        etiqueta: 'IPTV Directo',
-        tipo: 'video',
-        url: 'http://m3u.tvcluboficial.com/free/ReachBot/Kip/405.m3u8'
       }
     ]
   }
@@ -59,8 +53,7 @@ const dom = {
   barraControl: document.getElementById('barra-control'),
   nombreCanalActivo: document.getElementById('nombre-canal-activo'),
   etiquetaFuenteActiva: document.getElementById('etiqueta-fuente-activa'),
-  btnCambiarFuente: document.getElementById('btn-cambiar-fuente'),
-  btnVolver: document.getElementById('btn-volver')
+  btnCambiarFuente: document.getElementById('btn-cambiar-fuente')
 };
 
 const estado = {
@@ -69,7 +62,8 @@ const estado = {
   canalActivo: null,
   indiceFuenteActiva: 0,
   temporizadorBarra: null,
-  temporizadorVideo: null
+  temporizadorVideo: null,
+  hls: null
 };
 
 async function cargarCanales() {
@@ -86,7 +80,7 @@ async function cargarCanales() {
         }
       }
     } catch {
-      // Si falla la descarga remota, cae a canales.json local o embebido
+      // Cae a canales.json local o respaldo embebido
     }
   }
 
@@ -99,7 +93,7 @@ async function cargarCanales() {
       }
     }
   } catch {
-    // Fallback embebido
+    // Respaldo embebido
   }
 
   return CANALES_LOCALES;
@@ -170,6 +164,11 @@ function mostrarBarraTemporalmente() {
 function limpiarReproduccion() {
   clearTimeout(estado.temporizadorVideo);
 
+  if (estado.hls) {
+    estado.hls.destroy();
+    estado.hls = null;
+  }
+
   dom.reproductorVideo.pause();
   dom.reproductorVideo.removeAttribute('src');
   dom.reproductorVideo.load();
@@ -211,6 +210,46 @@ function cambiarFuente() {
   reproducirFuente(siguiente);
 }
 
+function cargarStreamVideo(url) {
+  const video = dom.reproductorVideo;
+  video.classList.add('visible');
+
+  video.onplaying = () => {
+    clearTimeout(estado.temporizadorVideo);
+    ocultarEstado();
+  };
+
+  video.onerror = () => {
+    clearTimeout(estado.temporizadorVideo);
+    mostrarEstado('Stream IPTV no disponible en este reproductor');
+  };
+
+  if (window.Hls && window.Hls.isSupported() && url.includes('.m3u8')) {
+    const hls = new window.Hls({
+      enableWorker: true,
+      lowLatencyMode: true
+    });
+    estado.hls = hls;
+    hls.loadSource(url);
+    hls.attachMedia(video);
+    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {
+        mostrarEstado('Tocá reproducir o verificá el stream');
+      });
+    });
+    hls.on(window.Hls.Events.ERROR, (_event, data) => {
+      if (data && data.fatal) {
+        mostrarEstado('Error al cargar el stream HLS');
+      }
+    });
+  } else {
+    video.src = url;
+    video.play().catch(() => {
+      mostrarEstado('No se puede reproducir este stream en este navegador');
+    });
+  }
+}
+
 function reproducirFuente(indiceFuente) {
   limpiarReproduccion();
   estado.indiceFuenteActiva = indiceFuente;
@@ -226,21 +265,7 @@ function reproducirFuente(indiceFuente) {
   dom.btnAtrasFijo.focus();
 
   if (fuente.tipo === 'video') {
-    dom.reproductorVideo.classList.add('visible');
-    dom.reproductorVideo.src = fuente.url;
-    dom.reproductorVideo.play().catch(() => {
-      mostrarEstado('No se puede reproducir este stream en este navegador');
-    });
-
-    dom.reproductorVideo.onplaying = () => {
-      clearTimeout(estado.temporizadorVideo);
-      ocultarEstado();
-    };
-
-    dom.reproductorVideo.onerror = () => {
-      clearTimeout(estado.temporizadorVideo);
-      mostrarEstado('Stream IPTV no disponible en este reproductor');
-    };
+    cargarStreamVideo(fuente.url);
   } else {
     dom.marcoWeb.classList.add('visible');
     dom.marcoWeb.src = fuente.url;
@@ -288,7 +313,6 @@ function manejarTeclado(evento) {
 
 dom.btnAtrasFijo.addEventListener('click', volverAInicio);
 dom.btnCambiarFuente.addEventListener('click', cambiarFuente);
-dom.btnVolver.addEventListener('click', volverAInicio);
 document.addEventListener('keydown', manejarTeclado);
 
 (async function iniciar() {
