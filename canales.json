@@ -5,14 +5,19 @@
     "logo": "https://brandlogos.net/wp-content/uploads/2022/04/tnt_sports-logo-brandlogos.net_.png",
     "fuentes": [
       {
-        "etiqueta": "IPTV Principal",
+        "etiqueta": "Opción 1 - IPTV Principal",
         "tipo": "hls",
         "url": "https://nautatv.kozow.com/magma/stream/934.m3u8"
       },
       {
-        "etiqueta": "Respaldo HLS",
+        "etiqueta": "Opción 2 - HLS Directo",
         "tipo": "hls",
         "url": "https://a2lja3m.fubo18.com/tntsports/mono.m3u8?token=e6115350302054534d43865092e69c1e7594e706-71-1796888655-1796870655"
+      },
+      {
+        "etiqueta": "Opción 3 - HLS Directo | Mira",
+        "tipo": "hls",
+        "url": "https://nuvia.jns.lol/stremio/play/1700c3a7-312b-43d7-a440-11b4cb67c406/index.m3u8?ticket=JIxBw6hecuQ5mvCklcRxLleXXVFiedPgCh47gtvNiut2tsT4Ic9MPqinAujgYdGyW2l0HEBm80Lz-FZeDtit-A-Yqadf9yg2goujp5UycqByaduG9bB3fqGj9XsJKU1Z6et2JGa_4jOOtANe6IWDgMRDSGafGjRmQEAQqCoraPnMKJ28fI17udm3ToVM6U1gugtgdMozVnZWvXHahif-vnTiFtVuPo3gpm3QbWo9cyFtpyDHmv4abBlIiY8NVtKvJM1khhfuuW4xCpgsyE7CbL73TI0Zp4f_q42EQuIFoxHYZO-yfn-D9Ovh7h27NeF89qFl7vGMlEJCNJ9sdkc_rvvFWIFPuWulwsZmFQmhByl-fB2eIbr0vlp-3Re1oGH4X6i5Qt5meWNNikVR5M_VvqHfJ5Xk"
       }
     ]
   },
@@ -22,17 +27,22 @@
     "logo": "https://www.netlatin.com.ar/ESPN_Premium_logo.webp",
     "fuentes": [
       {
-        "etiqueta": "IPTV Principal",
+        "etiqueta": "Opción 1 - IPTV Principal",
         "tipo": "hls",
         "url": "https://nautatv.kozow.com/magma/stream/405.m3u8"
       },
       {
-        "etiqueta": "HLS Pegaso",
+        "etiqueta": "Opción 2 - HLS Directo | Pegaso",
         "tipo": "hls",
         "url": "https://nuvia.jns.lol/stremio/play/5694a95b-d42e-4e83-858f-0e6584469273/index.m3u8?ticket=4YvU1rbzQAjQxTGiXreog34TcB9I8K0SkyQlDasIEEblDXCNpayeuGhlBEmCBDV8uiwqGypsrQeApsr7zV2yVFPzymDSxUzxbW7-91bQ0MQUXg5Drv0uAFcMSLG50s8-TXZuLAw2ehiHaXkYtJqhBuB13L5ZGEWbK3QXPZxSfUdNCfCdUHu5VThYg0dmtFC40aGngp98v1v82KmPraOuS90XXB7-hpCqRiqpfl5JF2cWKLaiCtEdvHuKhw_eT7ZfpotlcxbZihD7IJnJKiSFWVNZhxMcMuGEHO3k7RtWNycEpD84C4n9i74y4HDP4HfRn8AWSeH-PG0koa9QxdGhsvRmAZb0XF12trD5IR9BQM0FPegNBDLmzMRCFjdX5FGLMkXg-a1rJW_MpAPgzyEGoFWqbZw"
       },
       {
-        "etiqueta": "HLS Hydra",
+        "etiqueta": "Opción 3 - HLS Directo | Procyon",
+        "tipo": "hls",
+        "url": "https://nuvia.jns.lol/stremio/play/5694a95b-d42e-4e83-858f-0e6584469273/index.m3u8?ticket=4YvU1rbzQAjQxTGiXreog34TcB9I8K0SkyQlDasIEEblDXCNpayeuGhlBEmCBDV8uiwqGypsrQeApsr7zV2yVFPzymDSxUzxbW7-91bQ0MQUXg5Drv0uAFcMSLG50s8-TXZuLAw2ehiHaXkYtJqhBuB13L5ZGEWbK3QXPZxSfUdNCfCdUHu5VThYg0dmtFC40aGngp98v1v82KmPraOuS90XXB7-hpCqRiqpfl5JF2cWKLaiCtEdvHuKhw_eT7ZfpotlcxbZihD7IJnJKiSFWVNZhxMcMuGEHO3k7RtWNycEpD84C4n9i74y4HDP4HfRn8AWSeH-PG0koa9QxdGhsvRmAZb0XF12trD5IR9BQM0FPegNBDLmzMRCFjdX5FGLMkXg-a1rJW_MpAPgzyEGoFWqbZw"
+      },
+      {
+        "etiqueta": "Opción 4 - HLS Directo | Hydra",
         "tipo": "hls",
         "url": "https://nuvia.jns.lol/stremio/play/eb916a25-8895-4c9f-b594-e594f68f9278/index.m3u8?ticket=1PvqbPU_0mmrujLtHhpMABtRpb4XrKktyDRMqACnH7CFq61PoHK_y0pvXN0abUPYi-C3YCiLDaPwClx8Oj5HilYE67dxosUe3oUFxvttw0BrrjPcMCHLM1V-fAE4Hzi8LbmP1m_Itsvnvy-DLMqEauRlAgGLCPIh1KRJx_BADGHsVQqTasex-nIDKGoRnSl145RX98zFhi2u--A-b3sGDBRT9rteg9hwLYKyDpm1v0G9HV5xk6f55xwDtigjNAdvlTmT0tBg87Pzv-2czz_QTQqe-m-RB-mS-iGqz4FjmW3sTZgwbKBEZR-HDAXp7YvXbqpNO6Ybtc_liyWnVGxNmMK5xJPUbv4s4PAIUaov1942IldJFZ_-XU0jsvuvvpfpB0nGZGNVywL43JRV-MYnal9HiHw"
       }
